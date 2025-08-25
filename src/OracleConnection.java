@@ -6,7 +6,7 @@ public class OracleConnection {
 
     private static final String URL = "jdbc:oracle:thin:@localhost:1521:ORCL";
     private static final String USER = "";
-    private static final String PASS = "290602";
+    private static final String PASS = "110805";
 
     private static Connection connection;
 

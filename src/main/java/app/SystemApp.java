@@ -135,8 +135,6 @@ public class SystemApp {
 
             if (conn != null && !conn.isClosed()) {
                 System.out.println("Conexão estabelecida com sucesso!");
-                System.out.println("URL: " + conn.getMetaData().getURL());
-                System.out.println("Usuario: " + conn.getMetaData().getUserName());
                 System.out.println();
 
                 // 2. Testar execução de comando simples

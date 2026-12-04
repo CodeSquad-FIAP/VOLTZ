@@ -1,0 +1,23 @@
+# VOLTZ — Oracle XE local (somente desenvolvimento)
+#
+# Uso:
+#   cp .env.example .env   # preencha DB_PASS com uma senha local
+#   docker compose up -d
+#   docker compose logs -f oracle   # aguarde "DATABASE IS READY TO USE!"
+#
+# A senha do Oracle é a mesma do .env (DB_PASS). Nada aqui é segredo real:
+# o banco só existe na sua máquina.
+
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    container_name: voltz-oracle
+    environment:
+      ORACLE_PASSWORD: ${DB_PASS:?Defina DB_PASS no arquivo .env (copie de .env.example)}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:

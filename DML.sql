@@ -1,5 +1,20 @@
--- Usando o banco de dados Voltz
-USE Voltz;
+-- VOLTZ — massa de dados (Oracle Database)
+--
+-- Execute conectado como o usuário do schema (ex.: SYSTEM no XE local),
+-- depois de DDL.sql:
+--   sqlplus system@//localhost:1521/XE @DML.sql
+-- O Oracle não tem CREATE DATABASE nem USE: o schema é o usuário da conexão.
+--
+-- Senhas do seed: esta branch NÃO altera as senhas abaixo — isso é do
+-- PR de segurança #36, que as troca por placeholder de hash. Ver a seção
+-- "Senhas do seed" do README.md antes de compartilhar ou rodar o seed.
+--
+-- Correções Oracle nesta branch:
+--   - removido `USE Voltz;` (não existe no Oracle);
+--   - `CURDATE()` (MySQL) -> `SYSDATE` (Oracle);
+--   - datas literais '2025-05-01' -> DATE '2025-05-01' (independe de NLS_DATE_FORMAT);
+--   - `transaction` e `timestamp` seguem sem aspas: são palavras-chave,
+--     mas não reservadas no Oracle, então o uso sem aspas é válido.
 
 -- INSERT statements para popular as tabelas
 INSERT INTO users (id, name, email, password) VALUES
@@ -46,14 +61,14 @@ INSERT INTO transaction (crypto_asset_id, amount, type, user_id) VALUES
 (2, 5.0, 'BUY', 1);
 
 INSERT INTO userCompanyRelation (user_id, company_id, invested_amount, start_date) VALUES
-(1, 1, 50000.00, '2025-05-01'),
-(1, 2, 35000.00, '2025-05-02'),
-(2, 1, 20000.00, '2025-05-03'),
-(3, 2, 25000.00, '2025-05-04'),
+(1, 1, 50000.00, DATE '2025-05-01'),
+(1, 2, 35000.00, DATE '2025-05-02'),
+(2, 1, 20000.00, DATE '2025-05-03'),
+(3, 2, 25000.00, DATE '2025-05-04'),
 -- Relações baseadas no HashMap
-(2, 3, 0.0, CURDATE()),
-(2, 4, 0.0, CURDATE()),
-(3, 4, 0.0, CURDATE());
+(2, 3, 0.0, SYSDATE),
+(2, 4, 0.0, SYSDATE),
+(3, 4, 0.0, SYSDATE);
 
 -- UPDATE statements para modificar dados existentes
 

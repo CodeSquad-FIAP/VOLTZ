@@ -22,6 +22,11 @@ public class Company extends Entity {
         return identifier;
     }
 
+    /** Faltava: o SystemApp chama setIdentifier no menu de atualização de empresa. */
+    public void setIdentifier(String identifier) {
+        this.identifier = identifier;
+    }
+
     public List<CryptoAsset> getAllocatedAssets() {
         return allocatedAssets;
     }

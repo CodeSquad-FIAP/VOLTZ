@@ -5,10 +5,10 @@
 --   sqlplus system@//localhost:1521/XE @DML.sql
 -- O Oracle não tem CREATE DATABASE nem USE: o schema é o usuário da conexão.
 --
--- Senhas do seed: as 4 senhas abaixo são o placeholder
--- HASH_PLACEHOLDER_GERAR_POR_AMBIENTE (PR de segurança #36). Substitua o
--- placeholder por um hash gerado localmente, apenas na sua cópia local,
--- e nunca versione senhas em texto claro. Ver a seção "Senhas do seed" do
+-- Senhas do seed: hashes BCrypt reais (custo 10), gerados com
+-- util.PasswordUtil. A senha demo correspondente é definida pela equipe e
+-- NÃO é versionada; para trocá-la, gere 4 hashes novos e substitua as 4
+-- linhas INSERT INTO users abaixo. Ver a seção "Senhas do seed" do
 -- README.md. Com o placeholder, o login com esses usuários NÃO funciona.
 --
 -- Correções Oracle nesta branch:
@@ -22,10 +22,10 @@
 --     mas não reservadas no Oracle, então o uso sem aspas é válido.
 
 -- INSERT statements para popular as tabelas
-INSERT INTO users (id, name, email, password) VALUES (1, 'Scrooge McDuck', 'scrooge@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE');
-INSERT INTO users (id, name, email, password) VALUES (2, 'Donald Duck', 'donald@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE');
-INSERT INTO users (id, name, email, password) VALUES (3, 'Daisy Duck', 'daisy@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE');
-INSERT INTO users (id, name, email, password) VALUES (4, 'Carol', 'carol@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE');
+INSERT INTO users (id, name, email, password) VALUES (1, 'Scrooge McDuck', 'scrooge@ducktales.com', '$2a$10$rF9zAPO58KXY0lLcvskbxOI7Q2aoBb0Sv8UW9aG5XPQowOz0ngpOu');
+INSERT INTO users (id, name, email, password) VALUES (2, 'Donald Duck', 'donald@ducktales.com', '$2a$10$6hrBpE7K8Tt9RQUjBGcOe.QnMOEgxbU.c9gXMdIJcDvcf.Pcehpqa');
+INSERT INTO users (id, name, email, password) VALUES (3, 'Daisy Duck', 'daisy@ducktales.com', '$2a$10$CfQQ.GZXxDeFT0iWSGP5T.N1rkskpjxVnSWfmaclFccoMCqmM8Epe');
+INSERT INTO users (id, name, email, password) VALUES (4, 'Carol', 'carol@ducktales.com', '$2a$10$C3ZhXRSD2J6UJhRlFaq4fuYUpUvWwv4JoW5qaqb/Tq7Nnp/Df6uXW');
 
 INSERT INTO company (id, name, identifier) VALUES (1, 'DuckCorp', 'CNPJ-001');
 INSERT INTO company (id, name, identifier) VALUES (2, 'TreasureInc', 'CNPJ-002');

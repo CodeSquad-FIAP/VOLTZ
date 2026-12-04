@@ -31,6 +31,13 @@
             <version>23.3.0.23.09</version>
         </dependency>
 
+        <!-- BCrypt para hash de senha (mesmo algoritmo do jbcrypt 0.4 usado nos testes) -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
         <!-- Dotenv para carregar variáveis de ambiente do arquivo .env -->
         <dependency>
             <groupId>io.github.cdimascio</groupId>

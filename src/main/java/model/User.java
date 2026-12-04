@@ -1,6 +1,7 @@
 package model;
 
 import db.OracleConnection;
+import util.PasswordUtil;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -25,6 +26,11 @@ public class User extends Entity {
     public void setId(int id) { this.id = id; }
     public void setEmail(String email) { this.email = email; }
     public void setPassword(String password) { this.password = password; }
+
+    /** Confere a senha informada contra o hash deste usuário (nunca compara texto claro). */
+    public boolean verifyPassword(String senhaPlana) {
+        return PasswordUtil.verify(senhaPlana, this.password);
+    }
 
     @Override
     public void showInfo() {
@@ -111,7 +117,8 @@ public class User extends Entity {
             stmt.setInt(1, id);
             stmt.setString(2, name);
             stmt.setString(3, email);
-            stmt.setString(4, password);
+            this.password = PasswordUtil.hash(password);
+            stmt.setString(4, this.password);
 
             int rowsAffected = stmt.executeUpdate();
             if (rowsAffected > 0) {
@@ -151,7 +158,8 @@ public class User extends Entity {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, name);
             stmt.setString(2, email);
-            stmt.setString(3, password);
+            this.password = PasswordUtil.hash(password);
+            stmt.setString(3, this.password);
             stmt.setInt(4, id);
 
             int rows = stmt.executeUpdate();

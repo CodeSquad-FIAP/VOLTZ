@@ -1,12 +1,14 @@
+-- Senhas do seed: use apenas hashes gerados por ambiente.
+-- Substitua HASH_PLACEHOLDER_GERAR_POR_AMBIENTE por um hash gerado localmente; nunca versione senhas em texto claro.
 -- Usando o banco de dados Voltz
 USE Voltz;
 
 -- INSERT statements para popular as tabelas
 INSERT INTO users (id, name, email, password) VALUES
-(1, 'Scrooge McDuck', 'scrooge@ducktales.com', 'vault123'),
-(2, 'Donald Duck', 'donald@ducktales.com', 'quackquack'),
-(3, 'Daisy Duck', 'daisy@ducktales.com', 'flower123'),
-(4, 'Carol', 'carol@ducktales.com', 'password');
+(1, 'Scrooge McDuck', 'scrooge@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE'),
+(2, 'Donald Duck', 'donald@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE'),
+(3, 'Daisy Duck', 'daisy@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE'),
+(4, 'Carol', 'carol@ducktales.com', 'HASH_PLACEHOLDER_GERAR_POR_AMBIENTE');
 
 INSERT INTO company (id, name, identifier) VALUES
 (1, 'DuckCorp', 'CNPJ-001'),
